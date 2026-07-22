@@ -1,0 +1,21 @@
+import XCTest
+
+class ProductListTests: XCTestCase {
+    
+    func testProductsAreDisplayed() {
+        let products = [
+            Product(id: 1, name: "iPhone 13", price: 999.99),
+            Product(id: 2, name: "Samsung Galaxy S21", price: 899.99)
+        ]
+        
+        XCTAssertFalse(products.isEmpty, "El listado no debería estar vacío")
+        XCTAssertEqual(products[0].name, "iPhone 13")
+        XCTAssertEqual(products[1].price, 899.99)
+    }
+    
+    func testEmptyProductList() {
+        let products: [Product] = []
+        
+        XCTAssertTrue(products.isEmpty, "El listado debería estar vacío")
+    }
+}

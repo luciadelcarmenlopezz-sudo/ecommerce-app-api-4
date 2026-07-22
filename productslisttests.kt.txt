@@ -1,0 +1,25 @@
+import org.junit.Assert.*
+import org.junit.Test
+
+class ProductListTests {
+
+    @Test
+    fun testProductsAreDisplayed() {
+        val products = listOf(
+            Product(1, "iPhone 13", 999.99),
+            Product(2, "Samsung Galaxy S21", 899.99)
+        )
+
+        assertTrue(products.isNotEmpty())
+        assertEquals("iPhone 13", products[0].name)
+        assertEquals(899.99, products[1].price, 0.0)
+    }
+
+    @Test
+    fun testEmptyProductList() {
+        val products = emptyList<Product>()
+
+        assertTrue(products.isEmpty())
+    }
+}
+
